@@ -19,7 +19,7 @@ jobs:
       frontend_image: ${{ steps.images.outputs.frontend_image }}
       release_doc_url: ${{ steps.release_docs.outputs.release_doc_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Resolve version
         id: version
         shell: bash
@@ -72,7 +72,7 @@ jobs:
       - prepare
       - images
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build Compose package
         run: |
           bash ./deploy/package-asp-compose.sh \
