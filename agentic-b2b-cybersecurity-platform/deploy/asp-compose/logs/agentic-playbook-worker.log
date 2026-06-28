@@ -1,0 +1,105 @@
+2026-06-28 07:55:01,808 ERROR [apps.inbox.notifications:70] Failed to send playbook completion notification: playbook_id=1b5187e2-8f9b-4665-8fd9-381ee3bcdaf1 user_id=3
+Traceback (most recent call last):
+  File "/app/apps/agentic/runtime/monitor.py", line 24, in run_playbook_once
+    playbook_class = find_playbook_class(playbook_run.name, scripts_dir=scripts_dir)
+  File "/app/apps/agentic/services/playbooks.py", line 91, in find_playbook_class
+    raise LookupError(f"Playbook script not found: {name}")
+LookupError: Playbook script not found: CMDB Enrichment
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/apps/inbox/notifications.py", line 56, in notify_playbook_completion
+    return send_system_message(
+        recipients=[user],
+    ...<9 lines>...
+        },
+    )
+  File "/app/apps/inbox/services.py", line 132, in send_system_message
+    return create_inbox_message(
+        kind=InboxMessage.KIND_SYSTEM,
+    ...<8 lines>...
+        metadata=metadata,
+    )
+  File "/app/apps/inbox/services.py", line 100, in create_inbox_message
+    message = InboxMessage.objects.create(
+        kind=kind,
+    ...<7 lines>...
+        metadata=metadata or {},
+    )
+  File "/app/.venv/lib/python3.14/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/django/db/models/query.py", line 669, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/django/db/models/base.py", line 874, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/django/db/models/base.py", line 966, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "/app/.venv/lib/python3.14/site-packages/django/db/models/base.py", line 1169, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, insert_fields, returning_fields, raw
+    )
+  File "/app/.venv/lib/python3.14/site-packages/django/db/models/base.py", line 1220, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/django/db/models/query.py", line 1918, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/django/db/models/sql/compiler.py", line 1925, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/app/.venv/lib/python3.14/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/app/.venv/lib/python3.14/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.14/site-packages/django/db/backends/postgresql/psycopg_any.py", line 113, in getquoted
+    quoted = super().getquoted()
+  File "/app/.venv/lib/python3.14/site-packages/psycopg2/_json.py", line 78, in getquoted
+    s = self.dumps(self.adapted)
+  File "/app/.venv/lib/python3.14/site-packages/psycopg2/_json.py", line 72, in dumps
+    return self._dumps(obj)
+           ~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.14/json/__init__.py", line 235, in dumps
+    return _default_encoder.encode(obj)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.14/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/usr/local/lib/python3.14/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "/usr/local/lib/python3.14/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type UUID is not JSON serializable
+when serializing dict item 'playbook_pk'

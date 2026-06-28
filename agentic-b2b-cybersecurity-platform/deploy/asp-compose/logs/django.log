@@ -1,0 +1,4 @@
+2026-06-28 08:33:10,342 WARNING [apps.accounts.views:92] Local login rejected for cybercheck: invalid password
+2026-06-28 08:33:10,351 WARNING [django.request:249] Bad Request: /api/auth/login/
+2026-06-28 08:33:16,519 WARNING [apps.accounts.views:92] Local login rejected for cybercheck: invalid password
+2026-06-28 08:33:16,531 WARNING [django.request:249] Bad Request: /api/auth/login/
